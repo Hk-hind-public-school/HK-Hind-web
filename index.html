@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#051329" />
+  <title>H.K. Hind Public School — Session 2027-28</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ===================== 1. FULL CSS ===================== -->
+  <style>
+    :root {
+      --navy-deep: #040d21;
+      --navy-mid: #0a224a;
+      --blue-royal: #143f82;
+      --blue-accent: #1d57ad;
+      --gold-light: #fff3b0;
+      --gold-mid: #f5c542;
+      --gold-dark: #a6720c;
+      --white: #ffffff;
+      --paper-cream: #fffdf7;
+      --paper-edge: #f3e8c8;
+      --total-duration: 7200ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--navy-deep);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--white);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fullscreen Royal Stage */
+    #splash-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 38%, var(--blue-royal) 0%, var(--navy-mid) 46%, var(--navy-deep) 100%);
+      perspective: 1800px;
+      overflow: hidden;
+      z-index: 10;
+      transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.85s ease, filter 0.85s ease;
+    }
+
+    #splash-stage::before {
+      content: "";
+      position: absolute;
+      width: min(90vw, 620px);
+      height: min(90vw, 620px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.22) 0%, rgba(245, 197, 66, 0.04) 48%, transparent 72%);
+      animation: haloPulse 3.2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    #splash-stage.leaving {
+      transform: scale(1.1);
+      opacity: 0;
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    @keyframes haloPulse {
+      from { transform: scale(0.92); opacity: 0.7; }
+      to { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Golden Sparkle Canvas */
+    #sparkle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating School Doodles */
+    .doodles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .doodle {
+      position: absolute;
+      color: rgba(245, 197, 66, 0.14);
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: floatDoodle var(--t, 9s) ease-in-out infinite alternate;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes floatDoodle {
+      0% { transform: translate3d(0, 0, 0) rotate(var(--r1, -8deg)) scale(0.94); opacity: 0.1; }
+      50% { opacity: 0.22; }
+      100% { transform: translate3d(var(--tx, 14px), var(--ty, -20px), 0) rotate(var(--r2, 10deg)) scale(1.06); opacity: 0.12; }
+    }
+
+    /* 3D Book Scene Wrapper */
+    .book-scene {
+      position: relative;
+      z-index: 5;
+      width: clamp(270px, 78vw, 370px);
+      height: clamp(370px, 60vh, 480px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      animation: sceneFloat 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes sceneFloat {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-6px); }
+    }
+
+    /* Actual 3D Book */
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(8deg) rotateY(-8deg);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .book.is-open {
+      transform: rotateX(4deg) rotateY(0deg);
+    }
+
+    /* Soft shadow under the book */
+    .book-shadow {
+      position: absolute;
+      bottom: -26px;
+      left: 8%;
+      width: 84%;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+      filter: blur(8px);
+      z-index: -1;
+      transition: transform 1.2s ease, opacity 1.2s ease;
+    }
+
+    .book.is-open .book-shadow {
+      transform: scaleX(1.12);
+      opacity: 0.85;
+    }
+
+    /* Book Spine (Left side) */
+    .book-spine {
+      position: absolute;
+      top: 0;
+      left: -14px;
+      width: 24px;
+      height: 100%;
+      border-radius: 6px 0 0 6px;
+      background: linear-gradient(90deg, #040d21 0%, #0d2b5c 45%, #163f80 75%, #071936 100%);
+      border-top: 2px solid var(--gold-mid);
+      border-bottom: 2px solid var(--gold-mid);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+      transform: rotateY(-90deg) translateZ(12px);
+      transform-origin: right center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+    }
+
+    .spine-band {
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Back Cover */
+    .book-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 14px 14px 4px;
+      background: linear-gradient(145deg, #0d2d63 0%, #071a3b 65%, #040d21 100%);
+      border: 3px solid var(--gold-mid);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        inset 0 0 28px rgba(0, 0, 0, 0.55);
+      transform: translateZ(-10px);
+    }
+
+    /* Stacked White Pages Edge (Thickness) */
+    .book-pages-base {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 6px;
+      right: 8px;
+      border-radius: 2px 10px 10px 2px;
+      background: repeating-linear-gradient(
+        180deg,
+        #fffdf7 0px,
+        #fffdf7 3px,
+        #e8d9b5 4px
+      );
+      box-shadow:
+        inset -6px 0 14px rgba(166, 114, 12, 0.18),
+        4px 4px 12px rgba(0, 0, 0, 0.35);
+      transform: translateZ(0px);
+    }
+
+    /* ================= HERO INNER PAGE (POP-UP TO SCREEN) ================= */
+    .hero-page {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      border-radius: 3px 10px 10px 3px;
+      background:
+        radial-gradient(circle at 50% 25%, #ffffff 0%, #fffaf0 65%, #f5ebd1 100%);
+      border: 2px solid #d4a024;
+      box-shadow:
+        inset 0 0 24px rgba(212, 160, 36, 0.18),
+        0 8px 20px rgba(0, 0, 0, 0.28);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: translateZ(2px) scale(0.96);
+      opacity: 0;
+      transition:
+        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 1.15s ease,
+        opacity 0.6s ease;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    /* Subtle page border ornament */
+    .hero-page::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(20, 63, 130, 0.28);
+      border-radius: 2px 8px 8px 2px;
+      pointer-events: none;
+    }
+
+    .hero-page::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(212, 160, 36, 0.5);
+      border-radius: 2px 6px 6px 2px;
+      pointer-events: none;
+    }
+
+    /* When book opens, page rises slightly towards the viewer */
+    .hero-page.pop-up {
+      opacity: 1;
+      transform: translateZ(65px) scale(1.06);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.55),
+        0 0 38px rgba(245, 197, 66, 0.32),
+        inset 0 0 24px rgba(212, 160, 36, 0.2);
+    }
+
+    /* Gold Corner Filigrees on Inner Page */
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 2.5px solid #c9921a;
+      pointer-events: none;
+    }
+    .corner.tl { top: 14px; left: 14px; border-right: none; border-bottom: none; }
+    .corner.tr { top: 14px; right: 14px; border-left: none; border-bottom: none; }
+    .corner.bl { bottom: 14px; left: 14px; border-right: none; border-top: none; }
+    .corner.br { bottom: 14px; right: 14px; border-left: none; border-top: none; }
+
+    /* ================= ANIMATED EMBOSSED LOGO ON PAGE ================= */
+    .page-logo-wrap {
+      position: relative;
+      width: clamp(112px, 28vw, 138px);
+      height: clamp(112px, 28vw, 138px);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-logo-wrap.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .logo-ring-glow {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 160, 36, 0.55);
+      animation: ringSpin 12s linear infinite;
+      border-style: dashed;
+    }
+
+    @keyframes ringSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .page-crest-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 10px rgba(10, 34, 74, 0.25));
+    }
+
+    .draw-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .page-logo-wrap.show .draw-path {
+      stroke-dashoffset: 0;
+    }
+
+    .logo-fill-fade {
+      opacity: 0;
+      transition: opacity 0.9s ease 0.5s;
+    }
+
+    .page-logo-wrap.show .logo-fill-fade {
+      opacity: 1;
+    }
+
+    /* ================= PEN WRITING SECTION ================= */
+    .writing-area {
+      position: relative;
+      width: 100%;
+      padding: 4px 10px 0;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .school-title-hand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.12rem, 4.3vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #0b2550;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      min-height: 2.6em;
+    }
+
+    .school-title-hand .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(6px) scale(0.92);
+      transition: opacity 0.22s ease, transform 0.28s ease;
+    }
+
+    .school-title-hand .char.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .gold-divider {
+      width: 0%;
+      height: 2px;
+      margin: 8px auto;
+      background: linear-gradient(90deg, transparent, #d4a024, #0b2550, #d4a024, transparent);
+      border-radius: 99px;
+      transition: width 0.8s ease;
+    }
+
+    .gold-divider.show {
+      width: 78%;
+    }
+
+    .school-subtitle-hand {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+      color: #b07a0a;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .school-subtitle-hand.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .school-location-tag {
+      margin-top: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #143f82;
+      opacity: 0;
+      transition: opacity 0.7s ease 0.2s;
+    }
+
+    .school-location-tag.show {
+      opacity: 0.9;
+    }
+
+    /* Animated Golden Fountain Pen */
+    #writing-pen {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-10px, -28px) rotate(-18deg);
+      transition: opacity 0.35s ease, transform 0.09s linear;
+      z-index: 20;
+      filter: drop-shadow(2px 4px 5px rgba(0, 0, 0, 0.35));
+    }
+
+    #writing-pen.active {
+      opacity: 1;
+    }
+
+    /* Session Pill inside Page */
+    .session-badge {
+      margin-top: 12px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0b2550, #164894);
+      color: #fff3b0;
+      border: 1px solid #d4a024;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .session-badge.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= FRONT HARDCOVER (OPENS IN 3D) ================= */
+    .book-cover {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transform: translateZ(12px) rotateY(0deg);
+      transition: transform 1.45s cubic-bezier(0.32, 0.04, 0.18, 1);
+      z-index: 10;
+    }
+
+    .book.is-open .book-cover {
+      transform: translateZ(12px) rotateY(-158deg);
+    }
+
+    .cover-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 14px 14px 4px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Front Decorative Blue & Gold Cover */
+    .cover-front {
+      background: linear-gradient(145deg, #164591 0%, #0b2450 52%, #051329 100%);
+      border: 4px solid #e6b83c;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.65),
+        inset 0 0 36px rgba(0, 0, 0, 0.55),
+        inset 0 2px 6px rgba(255, 243, 176, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Metallic shine sweep over closed cover */
+    .cover-front::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -80%;
+      width: 55%;
+      height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 176, 0.25), transparent);
+      transform: rotate(25deg);
+      animation: coverShine 2.2s ease-in-out 0.1s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes coverShine {
+      from { left: -80%; }
+      to { left: 150%; }
+    }
+
+    .cover-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(245, 197, 66, 0.72);
+      border-radius: 2px 10px 10px 2px;
+      pointer-events: none;
+    }
+
+    .cover-frame-inner {
+      position: absolute;
+      inset: 20px;
+      border: 1px dashed rgba(245, 197, 66, 0.4);
+      border-radius: 2px 8px 8px 2px;
+      pointer-events: none;
+    }
+
+    /* Gold Corner Ornaments on Front Cover */
+    .c-orn {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border: 3px solid #f5c542;
+      border-radius: 2px;
+    }
+    .c-orn.tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .c-orn.tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+    .c-orn.bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+    .c-orn.br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    .cover-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff3b0, #e5b232 45%, #8f6008 100%);
+      padding: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 22px rgba(245, 197, 66, 0.35);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .cover-emblem-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0a224a;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid rgba(255, 243, 176, 0.5);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.55rem;
+      color: #f5c542;
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.1rem, 4vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe694 55%, #d99f1c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .cover-sub {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 243, 176, 0.85);
+      font-weight: 600;
+    }
+
+    /* Inside face of front cover */
+    .cover-inside {
+      background: linear-gradient(135deg, #f3e7c9 0%, #fffdf5 100%);
+      border: 3px solid #d4a024;
+      transform: rotateY(180deg);
+      box-shadow: inset 0 0 30px rgba(10, 34, 74, 0.14);
+    }
+
+    /* ================= BOTTOM PROGRESS BAR & SKIP ================= */
+    .bottom-hud {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: min(260px, 78vw);
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-mid), var(--white), var(--gold-mid));
+      box-shadow: 0 0 12px rgba(245, 197, 66, 0.8);
+      animation: fillBar var(--total-duration) linear forwards;
+    }
+
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .hud-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 600;
+    }
+
+    .skip-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      color: var(--gold-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .skip-btn:hover, .skip-btn:active {
+      background: rgba(245, 197, 66, 0.22);
+      transform: scale(1.04);
+    }
+
+    /* Golden Transition Curtain */
+    #curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: linear-gradient(135deg, #040d21 0%, #143f82 55%, #d4a024 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+
+    #curtain.active {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== 2. FULL HTML ===================== -->
+  <main id="splash-stage" aria-label="H.K. Hind Public School Opening Book Animation">
+    <!-- Sparkle Particles -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Floating Decorative School Doodles -->
+    <div class="doodles-layer" aria-hidden="true">
+      <svg class="doodle" style="top:9%;left:6%;width:52px;--t:8s;--d:-1s;--tx:16px;--ty:-18px;--r1:-10deg;--r2:8deg" viewBox="0 0 24 24">
+        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21.5z"/>
+        <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2.5z"/>
+      </svg>
+      <svg class="doodle" style="top:12%;right:8%;width:58px;--t:9.2s;--d:-2s;--tx:-14px;--ty:20px;--r1:10deg;--r2:-6deg" viewBox="0 0 24 24">
+        <path d="M22 10 12 5 2 10l10 5 10-5z"/>
+        <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>
+        <path d="M22 10v6"/>
+      </svg>
+      <svg class="doodle" style="bottom:18%;left:8%;width:48px;--t:7.8s;--d:-0.5s;--tx:18px;--ty:-14px;--r1:-18deg;--r2:-2deg" viewBox="0 0 24 24">
+        <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>
+        <path d="M15 5l4 4"/>
+      </svg>
+      <svg class="doodle" style="bottom:16%;right:9%;width:54px;--t:10.5s;--d:-3s;--tx:-16px;--ty:-16px;--r1:0deg;--r2:20deg" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1.5"/>
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/>
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/>
+      </svg>
+      <svg class="doodle" style="top:45%;right:4%;width:44px;--t:8.5s;--d:-2.2s;--tx:-12px;--ty:-18px;--r1:-8deg;--r2:14deg" viewBox="0 0 24 24">
+        <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>
+      </svg>
+    </div>
+
+    <!-- 3D Royal Book -->
+    <div class="book-scene">
+      <div class="book" id="royalBook">
+        <div class="book-shadow"></div>
+
+        <!-- Spine -->
+        <div class="book-spine" aria-hidden="true">
+          <span class="spine-band"></span>
+          <span class="spine-band"></span>
+          <span class="spine-band"></span>
+          <span class="spine-band"></span>
+        </div>
+
+        <!-- Back Cover & Stacked Pages -->
+        <div class="book-back"></div>
+        <div class="book-pages-base"></div>
+
+        <!-- Inner Pop-Up Page (Rises towards screen when book opens) -->
+        <article class="hero-page" id="heroPage">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+
+          <!-- Animated Embossed Vector Logo -->
+          <div class="page-logo-wrap" id="pageLogo">
+            <span class="logo-ring-glow"></span>
+            <svg class="page-crest-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="H.K. Hind Public School Crest">
+              <defs>
+                <linearGradient id="goldCrest" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF5B8"/>
+                  <stop offset="40%" stop-color="#F2BF35"/>
+                  <stop offset="75%" stop-color="#C2860F"/>
+                  <stop offset="100%" stop-color="#8A5A04"/>
+                </linearGradient>
+                <linearGradient id="blueShield" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1E58B3"/>
+                  <stop offset="100%" stop-color="#071936"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Shield Fill -->
+              <path class="logo-fill-fade" d="M100 24 L154 44 L148 112 C144 142 124 164 100 176 C76 164 56 142 52 112 L46 44 Z" fill="url(#blueShield)"/>
+
+              <!-- Shield Animated Draw Outline -->
+              <path class="draw-path" d="M100 24 L154 44 L148 112 C144 142 124 164 100 176 C76 164 56 142 52 112 L46 44 Z" fill="none" stroke="url(#goldCrest)" stroke-width="5.5" stroke-linejoin="round"/>
+
+              <!-- Inner Trim -->
+              <path class="draw-path" d="M100 35 L144 51 L139 109 C136 134 119 152 100 163 C81 152 64 134 61 109 L56 51 Z" fill="none" stroke="url(#goldCrest)" stroke-width="1.8" opacity="0.8"/>
+
+              <!-- Sun Rays -->
+              <g class="logo-fill-fade" stroke="url(#goldCrest)" stroke-width="2" stroke-linecap="round">
+                <line x1="100" y1="53" x2="100" y2="43"/>
+                <line x1="84" y1="58" x2="77" y2="50"/>
+                <line x1="116" y1="58" x2="123" y2="50"/>
+              </g>
+
+              <!-- Torch of Knowledge -->
+              <g class="logo-fill-fade">
+                <path d="M95 96 L105 96 L103 73 L97 73 Z" fill="url(#goldCrest)"/>
+                <path d="M100 48 C108 57 109 66 100 73 C91 66 92 57 100 48 Z" fill="#FFF2A6"/>
+                <path d="M100 56 C104 61 104 67 100 71 C96 67 96 61 100 56 Z" fill="#F59E0B"/>
+              </g>
+
+              <!-- Open Book Emblem -->
+              <g class="logo-fill-fade">
+                <path d="M68 107 C80 102 91 104 100 111 C109 104 120 102 132 107 L130 129 C119 124 109 126 100 133 C91 126 81 124 70 129 Z" fill="#FFFFFF" stroke="url(#goldCrest)" stroke-width="2.4"/>
+                <line x1="100" y1="111" x2="100" y2="133" stroke="#0b2550" stroke-width="2"/>
+              </g>
+
+              <!-- Initials -->
+              <text class="logo-fill-fade" x="100" y="151" text-anchor="middle" fill="url(#goldCrest)" font-family="Cinzel, serif" font-size="14" font-weight="800" letter-spacing="2">H.K.</text>
+            </svg>
+          </div>
+
+          <!-- Pen Writing Text Area -->
+          <div class="writing-area" id="writingArea">
+            <h1 class="school-title-hand" id="schoolTitle"></h1>
+            <div class="gold-divider" id="goldDivider"></div>
+            <p class="school-subtitle-hand" id="schoolSub">Excellence in Education</p>
+            <p class="school-location-tag" id="schoolLoc">Vidhipur • Bisawar • Hathras</p>
+
+            <!-- Golden Fountain Pen SVG -->
+            <svg id="writing-pen" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 56L14 38L44 8L56 20L26 50L8 56Z" fill="url(#penGold)" stroke="#0b2550" stroke-width="2"/>
+              <path d="M8 56L22 42" stroke="#0b2550" stroke-width="2"/>
+              <circle cx="24" cy="40" r="2.2" fill="#0b2550"/>
+              <path d="M40 12L52 24" stroke="#fff3b0" stroke-width="3"/>
+              <defs>
+                <linearGradient id="penGold" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f5c542"/>
+                  <stop offset="0.5" stop-color="#fff3b0"/>
+                  <stop offset="1" stop-color="#a6720c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="session-badge" id="sessionBadge">Session 2027-28</div>
+        </article>
+
+        <!-- Closed Decorative Front Cover (Opens in 3D) -->
+        <div class="book-cover">
+          <div class="cover-face cover-front">
+            <span class="cover-frame"></span>
+            <span class="cover-frame-inner"></span>
+            <span class="c-orn tl"></span>
+            <span class="c-orn tr"></span>
+            <span class="c-orn bl"></span>
+            <span class="c-orn br"></span>
+
+            <div class="cover-emblem">
+              <div class="cover-emblem-inner">H.K.</div>
+            </div>
+            <div class="cover-title">H.K. Hind<br/>Public School</div>
+            <div class="cover-sub">Royal Edition • 2027-28</div>
+          </div>
+          <div class="cover-face cover-inside"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Progress Bar & Skip Button -->
+    <div class="bottom-hud">
+      <div class="loader-track">
+        <div class="loader-fill"></div>
+      </div>
+      <div class="hud-row">
+        <span id="statusText">Opening Book...</span>
+        <button class="skip-btn" id="skipBtn" type="button">Skip →</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="curtain" aria-hidden="true"></div>
+
+  <!-- ===================== 3. FULL JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      const TARGET_PAGE = 'home.html';
+      const TOTAL_DURATION = 7200;
+
+      const stage = document.getElementById('splash-stage');
+      const curtain = document.getElementById('curtain');
+      const book = document.getElementById('royalBook');
+      const heroPage = document.getElementById('heroPage');
+      const pageLogo = document.getElementById('pageLogo');
+      const schoolTitle = document.getElementById('schoolTitle');
+      const goldDivider = document.getElementById('goldDivider');
+      const schoolSub = document.getElementById('schoolSub');
+      const schoolLoc = document.getElementById('schoolLoc');
+      const sessionBadge = document.getElementById('sessionBadge');
+      const pen = document.getElementById('writing-pen');
+      const statusText = document.getElementById('statusText');
+      const skipBtn = document.getElementById('skipBtn');
+      let redirected = false;
+
+      // ---- Golden Sparkles Canvas ----
+      const canvas = document.getElementById('sparkle-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const particles = [];
+
+      function resizeCanvas() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 40; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 0.6,
+          vy: -(Math.random() * 0.55 + 0.2),
+          vx: (Math.random() - 0.5) * 0.3,
+          alpha: Math.random() * 0.6 + 0.2
+        });
+      }
+
+      function renderSparkles() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 197, 66, ${p.alpha})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = '#f5c542';
+          ctx.fill();
+        }
+        if (!redirected) requestAnimationFrame(renderSparkles);
+      }
+      renderSparkles();
+
+      // ---- Prepare characters for live pen writing ----
+      const titleText = 'H.K. Hind Public School';
+      schoolTitle.innerHTML = titleText
+        .split('')
+        .map((ch) => (ch === ' ' ? ' ' : `<span class="char">${ch}</span>`))
+        .join('');
+      const charSpans = Array.from(schoolTitle.querySelectorAll('.char'));
+
+      function startPenWriting() {
+        statusText.textContent = 'Writing Inscription...';
+        pen.classList.add('active');
+        const areaRect = document.getElementById('writingArea').getBoundingClientRect();
+
+        charSpans.forEach((span, idx) => {
+          setTimeout(() => {
+            if (redirected) return;
+            span.classList.add('visible');
+            const rect = span.getBoundingClientRect();
+            const px = rect.left - areaRect.left + rect.width * 0.6;
+            const py = rect.top - areaRect.top + rect.height * 0.2;
+            const tilt = idx % 2 === 0 ? -18 : -10;
+            pen.style.transform = `translate(${px}px, ${py - 32}px) rotate(${tilt}deg)`;
+
+            if (idx === charSpans.length - 1) {
+              setTimeout(() => {
+                pen.classList.remove('active');
+                goldDivider.classList.add('show');
+                schoolSub.classList.add('show');
+                schoolLoc.classList.add('show');
+                sessionBadge.classList.add('show');
+                statusText.textContent = 'Entering Portal...';
+              }, 260);
+            }
+          }, idx * 82);
+        });
+      }
+
+      // ---- Master Animation Timeline ----
+      // 1) 0.0s - 0.8s: Book stays closed & shines
+      // 2) 0.8s: Book opens smoothly in 3D
+      setTimeout(() => {
+        book.classList.add('is-open');
+      }, 800);
+
+      // 3) 1.5s: Inner decorative page pops up towards screen
+      setTimeout(() => {
+        heroPage.classList.add('pop-up');
+        statusText.textContent = 'Revealing Crest...';
+      }, 1500);
+
+      // 4) 2.0s: Embossed logo draws & glows on the page
+      setTimeout(() => {
+        pageLogo.classList.add('show');
+      }, 2000);
+
+      // 5) 2.9s: Golden fountain pen writes "H.K. Hind Public School"
+      setTimeout(() => {
+        startPenWriting();
+      }, 2900);
+
+      // 6) Smooth Redirect to home.html
+      function goToHome() {
+        if (redirected) return;
+        redirected = true;
+        stage.classList.add('leaving');
+        curtain.classList.add('active');
+        setTimeout(() => {
+          window.location.href = TARGET_PAGE;
+        }, 650);
+      }
+
+      const redirectTimer = setTimeout(goToHome, TOTAL_DURATION);
+
+      skipBtn.addEventListener('click', () => {
+        clearTimeout(redirectTimer);
+        goToHome();
+      });
+    })();
+  </script>
+</body>
+</html>
