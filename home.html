@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123A34">
+<title>H.K. Hind Public School — Copy Edition</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#FCFBF7;
+  --line:#E2ECF5;
+  --margin:#E45858;
+  --ink:#16202B;
+  --muted:#5E6B76;
+  --accent:#123A34;
+  --accent-soft:#E7F2EF;
+  --gold:#B6892C;
+  --ok:#1C6B4B;
+  --danger:#B83227;
+  --board:#173B2E;
+  --board-edge:#5C3A21;
+  --card:#FFFFFF;
+  --border:#D6D2C7;
+}
+html,body{margin:0;min-height:100%;background:#ECE7DC;color:var(--ink);
+  font:500 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-tap-highlight-color:transparent}
+
+/* Copy page wrapper */
+.copy-shell{max-width:960px;margin:14px auto;padding:0 12px 28px}
+.copy-page{
+  position:relative;
+  background:
+    linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 48px,transparent 48px),
+    repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px),
+    var(--paper);
+  border-radius:6px 20px 20px 6px;
+  border:1px solid #CFC9BC;
+  box-shadow:
+    -6px 0 0 #123A34,
+    0 18px 40px rgba(20,30,28,.16);
+  padding:18px 18px 26px 62px;
+  overflow:hidden;
+  animation:pageDrop .45s cubic-bezier(.2,.85,.3,1) both;
+}
+@keyframes pageDrop{from{opacity:0;transform:translateY(14px) rotate(-.4deg)}to{opacity:1;transform:none}}
+
+/* Binder holes */
+.holes{position:absolute;left:14px;top:24px;bottom:24px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.holes i{display:block;width:16px;height:16px;border-radius:50%;background:#D8D2C5;box-shadow:inset 0 2px 4px rgba(0,0,0,.28)}
+
+/* Top notebook strip: live date & time + role toggle */
+.top-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid rgba(18,58,52,.16);
+}
+.clock-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill-time{
+  background:var(--accent);color:#fff;padding:6px 12px;border-radius:999px;
+  font-weight:800;font-size:13px;letter-spacing:.03em;font-variant-numeric:tabular-nums;
+  box-shadow:0 4px 12px rgba(18,58,52,.22);animation:pulseSoft 3s ease-in-out infinite;
+}
+@keyframes pulseSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.pill-date{font-size:13px;font-weight:700;color:var(--ink)}
+
+.role-switch{display:inline-flex;background:#EAE5D9;padding:3px;border-radius:12px;gap:3px}
+.role-switch button{
+  padding:7px 12px;border-radius:9px;border:0;background:transparent;cursor:pointer;
+  font-weight:800;font-size:12px;color:var(--ink);transition:.18s ease;
+}
+.role-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;transform:scale(1.02)}
+
+/* Hero session card */
+.hero{
+  background:linear-gradient(135deg,#17483F 0%,#0E2E28 100%);
+  color:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden;
+  box-shadow:0 12px 26px rgba(14,46,40,.22);
+}
+.hero::after{
+  content:"H.K.";position:absolute;right:-10px;bottom:-22px;font-size:96px;font-weight:900;
+  opacity:.07;pointer-events:none;letter-spacing:-.04em;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:21px;letter-spacing:-.02em}
+.hero p{margin:3px 0 0;font-size:12.5px;color:rgba(255,255,255,.78)}
+.badge-role{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);
+  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;
+}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.hstat{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.hstat small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.75}
+.hstat strong{font-size:18px;font-variant-numeric:tabular-nums}
+
+/* Section header & controls */
+.sec-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.sec-title{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.search-inp{
+  padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;
+  font-size:13px;min-width:210px;outline:none;
+}
+.search-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* Dashboard grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+.tile{
+  position:relative;text-align:left;background:var(--card);border:1.5px solid var(--border);
+  border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;
+  transition:transform .16s cubic-bezier(.2,.85,.3,1),box-shadow .16s ease,border-color .16s ease;
+  animation:tilePop .35s ease both;
+}
+@keyframes tilePop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tile:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--accent);box-shadow:0 10px 20px rgba(18,58,52,.1)}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:24px;line-height:1}
+.tile .t{font-weight:800;font-size:14.5px;color:var(--ink)}
+.tile .m{font-size:12px;color:var(--muted)}
+.tile .tag{
+  position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;
+  padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);
+}
+.tile.crazy .tag{background:#FFF0D6;color:#9A5B00}
+
+/* Blackboard at bottom */
+.board-wrap{margin-top:24px}
+.board{
+  background:radial-gradient(circle at 30% 20%,#225241,var(--board) 72%);
+  color:#F3F7F4;border-radius:16px;padding:18px 20px;
+  border:8px solid var(--board-edge);
+  box-shadow:inset 0 0 28px rgba(0,0,0,.45),0 12px 24px rgba(0,0,0,.18);
+  position:relative;cursor:pointer;
+}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#B8D4C8}
+.thought-text{
+  min-height:54px;font-size:17px;font-weight:700;letter-spacing:.01em;
+  display:flex;align-items:center;animation:chalkIn .45s ease;
+}
+@keyframes chalkIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.chalk-tray{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.2);font-size:12px;color:#DCEAE3;
+}
+.chalk-dots{display:flex;gap:5px}
+.chalk-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);display:block}
+.chalk-dots i.on{background:#FFE28A;transform:scale(1.25)}
+
+/* Drawer / Modal */
+.backdrop{position:fixed;inset:0;background:rgba(10,20,18,.52);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
+.backdrop.open{display:flex}
+@media(min-width:640px){.backdrop{align-items:center}}
+.modal{
+  width:100%;max-width:540px;max-height:84vh;overflow:auto;background:var(--paper);
+  border-radius:20px;padding:18px;border:1.5px solid var(--border);box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.modal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.modal-h h3{margin:0;font-size:18px}
+.btn{padding:9px 14px;border-radius:11px;border:1px solid var(--border);background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.toast{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);
+  background:#16202B;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.2s ease;z-index:80;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="copy-shell">
+  <main class="copy-page">
+    <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="top-strip">
+      <div class="clock-box">
+        <span class="pill-time" id="liveTime">--:--:--</span>
+        <span class="pill-date" id="liveDate">Loading date...</span>
+      </div>
+      <div class="role-switch" role="group" aria-label="Select role">
+        <button id="roleAdmin" aria-pressed="true" onclick="setRole('admin')">👑 Admin</button>
+        <button id="roleUser" aria-pressed="false" onclick="setRole('user')">🎒 User</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>H.K. Hind Public School</h1>
+          <p>Session 2027-28 · Vidhipur, Bisawar, Sadabad · Copy Notebook UI</p>
+        </div>
+        <span class="badge-role" id="roleBadge">ADMIN MODE · FULL ACCESS</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><small>Students</small><strong id="stCount">16</strong></div>
+        <div class="hstat"><small>Teachers</small><strong id="teCount">5</strong></div>
+        <div class="hstat"><small>Fees Due</small><strong id="feeDue">₹15,200</strong></div>
+      </div>
+    </section>
+
+    <div class="sec-row">
+      <span class="sec-title" id="secLabel">Admin Control Desk</span>
+      <input class="search-inp" id="searchBox" type="search" placeholder="Search module ya masti..." oninput="renderGrid()">
+    </div>
+
+    <section class="grid" id="dashGrid"></section>
+
+    <section class="board-wrap">
+      <div class="board" onclick="nextThought(true)" title="Tap to switch thought">
+        <div class="board-top">
+          <span>🖍️ School Blackboard · Aaj Ka Thought</span>
+          <span id="boardStatus">Auto-rotating</span>
+        </div>
+        <div class="thought-text" id="thoughtText"></div>
+        <div class="chalk-tray">
+          <span id="thoughtAuthor">— Principal Desk</span>
+          <div class="chalk-dots" id="chalkDots"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="backdrop" id="backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-h">
+      <h3 id="modalTitle">Module</h3>
+      <button class="btn" onclick="closeModal()">✕ Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'hkHind.copy.v1';
+const defaultData = {
+  role: 'admin',
+  students: [
+    {name:'Aarav Sharma', cls:'5', due:900},
+    {name:'Vivaan Gupta', cls:'5', due:0},
+    {name:'Anaya Verma', cls:'3', due:1500},
+    {name:'Diya Singh', cls:'3', due:3000},
+    {name:'Kabir Yadav', cls:'7', due:0},
+    {name:'Ishita Agarwal', cls:'7', due:2200},
+    {name:'Advik Tyagi', cls:'8', due:2000},
+    {name:'Rudra Pratap', cls:'10', due:5600}
+  ],
+  teachers: ['Sunita Sharma','Rakesh Kumar','Pooja Verma','Mahesh Chaudhary','Neelam Singh'],
+  notices: [
+    {title:'Winter Timing 8 AM', body:'Gate 7:45 AM par band ho jayega — late aaye toh copy mein note.'},
+    {title:'Annual Sports Day', body:'Race track ready hai, shoes pehen ke aana.'}
+  ],
+  thoughts: [
+    {t:'"Padhai copy ke pages mein nahi, dimag ke folders mein save hoti hai."', a:'— Masterji'},
+    {t:'"Homework kal par mat talo, kal bhi naya homework aana hi hai!"', a:'— Blackboard Committee'},
+    {t:'"Attendance kam ho toh bahane strong rakho, par marks ache rakho."', a:'— Class Monitor'},
+    {t:'"Chalk khatam ho sakti hai, par curious sawaal kabhi nahi."', a:'— H.K. Hind Desk'},
+    {t:'"Backbenchers ka swag alag hai, par exam hall sabko barabar karta hai."', a:'— Exam Cell'},
+    {t:'"Ek achha din wohi hai jab bell bajne se pehle revision ho jaye."', a:'— Session 2027-28'}
+  ]
+};
+
+let db = loadDB();
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return Object.assign({}, defaultData, JSON.parse(raw));
+  }catch(e){}
+  return JSON.parse(JSON.stringify(defaultData));
+}
+function saveDB(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }catch(e){} }
+
+/* Live date & time */
+function updateClock(){
+  const now = new Date();
+  document.getElementById('liveTime').textContent =
+    now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  document.getElementById('liveDate').textContent =
+    now.toLocaleDateString('en-IN', {weekday:'short', day:'2-digit', month:'short', year:'numeric'});
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* Role switching */
+function setRole(role){
+  db.role = role;
+  saveDB();
+  const isAdmin = role === 'admin';
+  document.getElementById('roleAdmin').setAttribute('aria-pressed', isAdmin);
+  document.getElementById('roleUser').setAttribute('aria-pressed', !isAdmin);
+  document.getElementById('roleBadge').textContent =
+    isAdmin ? 'ADMIN MODE · FULL ACCESS' : 'USER MODE · MASTI & VIEW';
+  document.getElementById('secLabel').textContent =
+    isAdmin ? 'Admin Control Desk + Crazy Tools' : 'User Desk + Fun Bench';
+  renderGrid();
+  toast(isAdmin ? '👑 Admin mode activated!' : '🎒 User mode activated!');
+}
+
+const CORE_TILES = [
+  {id:'students', ic:'👥', t:'Students', m:'Roll & classes', tag:'CORE'},
+  {id:'attendance', ic:'📋', t:'Attendance', m:'Present / Absent', tag:'LIVE'},
+  {id:'teachers', ic:'🧑‍🏫', t:'Teachers', m:'Staff directory', tag:'CORE'},
+  {id:'salary', ic:'💸', t:'Salary', m:'Monthly payout', tag:'ADMIN', adminOnly:true},
+  {id:'fees', ic:'🧾', t:'Fees', m:'Dues & receipts', tag:'FINANCE'},
+  {id:'exams', ic:'📝', t:'Exams', m:'Papers & dates', tag:'EXAM'},
+  {id:'timetable', ic:'⏱️', t:'Time Table', m:'Mon–Sat periods', tag:'CORE'},
+  {id:'holidays', ic:'🎉', t:'Holidays', m:'Chutti & events', tag:'CAL'},
+  {id:'syllabus', ic:'📚', t:'Syllabus', m:'Chapters progress', tag:'TRACK'},
+  {id:'stock', ic:'📦', t:'Stock', m:'Uniform & books', tag:'ADMIN', adminOnly:true},
+  {id:'notices', ic:'📢', t:'Notices', m:'Board updates', tag:'LIVE'},
+  {id:'backup', ic:'💾', t:'Backup', m:'Export / Reset', tag:'SAFE', adminOnly:true},
+  /* Crazy Admin options */
+  {id:'roast', ic:'🔥', t:'Chalk Roast', m:'Latecomer fine spinner', tag:'CRAZY', crazy:true, adminOnly:true},
+  {id:'bunk', ic:'📡', t:'Bunk Radar', m:'Suspicious leave alert', tag:'CRAZY', crazy:true, adminOnly:true},
+  /* Crazy User options */
+  {id:'excuse', ic:'🎭', t:'Excuse Lab', m:'Generate funny leave note', tag:'FUN', crazy:true, userOnly:true},
+  {id:'bench', ic:'🪑', t:'Bench Warmer', m:'Pick lucky backbench seat', tag:'FUN', crazy:true, userOnly:true}
+];
+
+function renderGrid(){
+  const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+  const isAdmin = db.role === 'admin';
+  const items = CORE_TILES.filter(item => {
+    if(item.adminOnly && !isAdmin) return false;
+    if(item.userOnly && isAdmin) return false;
+    if(!q) return true;
+    return (item.t + ' ' + item.m + ' ' + item.tag).toLowerCase().includes(q);
+  });
+
+  const dueSum = db.students.reduce((a,s)=>a+(s.due||0),0);
+  document.getElementById('stCount').textContent = db.students.length;
+  document.getElementById('teCount').textContent = db.teachers.length;
+  document.getElementById('feeDue').textContent = '₹' + dueSum.toLocaleString('en-IN');
+
+  document.getElementById('dashGrid').innerHTML = items.map((x,i) => `
+    <button class="tile ${x.crazy?'crazy':''}" style="animation-delay:${i*25}ms" onclick="openMod('${x.id}')">
+      <span class="tag">${x.tag}</span>
+      <span class="ic">${x.ic}</span>
+      <span class="t">${x.t}</span>
+      <span class="m">${x.m}</span>
+    </button>
+  `).join('');
+}
+
+function openMod(id){
+  const body = document.getElementById('modalBody');
+  const title = document.getElementById('modalTitle');
+  const excuses = [
+    'Kutte ne meri science copy ka index kha liya.',
+    'Subah alarm ne bhi bunk maar liya tha.',
+    'Mummy ne bola pehle doodh piyo, bell tab tak baj gayi.'
+  ];
+  const roasts = [
+    'Fine: 5 pushups ya 10 baar "I will come on time" likho.',
+    'Penalty: Aaj monitor ka bag uthana padega.',
+    'Special Order: First bench pe VIP seat allotted!'
+  ];
+
+  if(id === 'students'){
+    title.textContent = '👥 Students Roll';
+    body.innerHTML = db.students.map(s=>`<div class="row-item"><div><b>${s.name}</b><br><small>Class ${s.cls}</small></div><strong>${s.due?'₹'+s.due+' due':'Cleared'}</strong></div>`).join('');
+  }else if(id === 'excuse'){
+    title.textContent = '🎭 Excuse Lab';
+    body.innerHTML = `<p>${excuses[Math.floor(Math.random()*excuses.length)]}</p><button class="btn pri" onclick="openMod('excuse')">🎲 Ek aur bahana</button>`;
+  }else if(id === 'roast'){
+    title.textContent = '🔥 Chalk Roast';
+    body.innerHTML = `<p>${roasts[Math.floor(Math.random()*roasts.length)]}</p><button class="btn pri" onclick="openMod('roast')">⚡ Spin Again</button>`;
+  }else if(id === 'bench'){
+    title.textContent = '🪑 Bench Warmer';
+    const seat = 'Row ' + (Math.ceil(Math.random()*6)) + ' · Seat ' + (Math.ceil(Math.random()*4));
+    body.innerHTML = `<p>Aaj ki lucky seat: <b>${seat}</b></p><button class="btn pri" onclick="openMod('bench')">Shuffle Seat</button>`;
+  }else if(id === 'notices'){
+    title.textContent = '📢 Notices';
+    body.innerHTML = db.notices.map(n=>`<div class="row-item"><div><b>${n.title}</b><br><small>${n.body}</small></div></div>`).join('');
+  }else if(id === 'backup'){
+    title.textContent = '💾 Backup & Reset';
+    body.innerHTML = `<p>Data localStorage mein safe hai.</p><button class="btn pri" onclick="localStorage.removeItem('${STORAGE_KEY}');db=loadDB();renderGrid();toast('Reset done!');closeModal()">Reset Sample Data</button>`;
+  }else{
+    title.textContent = '📘 ' + id.toUpperCase();
+    body.innerHTML = `<div class="row-item"><div><b>${db.role.toUpperCase()} VIEW</b><br><small>Students: ${db.students.length} · Teachers: ${db.teachers.length}</small></div></div>`;
+  }
+  document.getElementById('backdrop').classList.add('open');
+}
+function closeModal(){ document.getElementById('backdrop').classList.remove('open'); }
+
+/* Blackboard thoughts (6 rotating thoughts) */
+let tIdx = 0;
+function renderThoughts(){
+  const item = db.thoughts[tIdx % db.thoughts.length];
+  const el = document.getElementById('thoughtText');
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = 'chalkIn .45s ease';
+  el.textContent = item.t;
+  document.getElementById('thoughtAuthor').textContent = `${item.a} · (${(tIdx%db.thoughts.length)+1}/${db.thoughts.length})`;
+  document.getElementById('chalkDots').innerHTML =
+    db.thoughts.map((_,i)=>`<i class="${i===(tIdx%db.thoughts.length)?'on':''}"></i>`).join('');
+}
+function nextThought(manual){
+  tIdx = (tIdx + 1) % db.thoughts.length;
+  renderThoughts();
+  if(manual) toast('🖍️ Naya thought blackboard par!');
+}
+setInterval(()=>nextThought(false), 4500);
+
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2000);
+}
+
+setRole(db.role === 'user' ? 'user' : 'admin');
+renderThoughts();
+</script>
+</body>
+</html>
